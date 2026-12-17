@@ -1,0 +1,48 @@
+feature,area,priority,original,clone,notes
+Front-camera capture in browser,core,must,yes,partial,built (tracker.ts); compiles; not yet run on a real device
+On-device pose tracking (full body),core,must,yes,partial,"MediaPipe lite model wired, GPU then CPU fallback; model file must be fetched with npm run fetch-model; not yet run in a browser"
+Body-as-controller input (jump/duck/run/flap),core,must,yes,partial,"run, jump, duck, lean done and unit-tested (14 tests); flap not built"
+Get-in-frame setup screen with skeleton overlay,core,must,yes,partial,S06 built with 4 framing messages and 1s hold-to-calibrate; needs device test
+Mini-game 1 flap arms to fly,games,must,yes,no,not started
+Mini-game 2 run/jump/duck runner,games,must,yes,partial,"Hill Dash: original theme, 3 lanes, gems, fences, gates, 3 lives, 60s; not yet playtested in a browser"
+Mini-game 3 additional game,games,should,yes,no,original idea
+Countdown and round timer,games,must,yes,partial,3-2-1 and 60s timer built
+Score and best score (local),games,must,yes,partial,"localStorage best score, guarded with try/catch"
+Round result screen with replay,games,must,yes,partial,"S10 built: score, gems, distance, best, new-best"
+Game picker home,navigation,must,yes,partial,S04 stub with one game; carousel not built
+Camera permission flow and denied state,core,must,yes,partial,"denied, no-camera, model-error messages built"
+Tracking-lost pause and recovery,core,should,inferred,partial,shows a hint; does not pause yet
+Low-light / bad-framing guidance,core,could,no,no,chance to beat original
+Pass-the-phone multiplayer (turns),social,should,yes,no,session leaderboard
+Daily 5-minute warm-up mode,content,should,yes,no,sequence of short rounds
+Onboarding (3 steps: cast / prop up / move),onboarding,must,yes,no,
+Paywall with 3-day trial,monetization,should,yes,partial,"S03 + /api/checkout (trial_period_days=3, card required, one trial per account); test mode only; not run against real Stripe"
+Monthly plan,monetization,should,yes,partial,price id via STRIPE_PRICE_MONTHLY; display text in Paywall.tsx
+Yearly plan,monetization,should,yes,partial,price id via STRIPE_PRICE_YEARLY; display text in Paywall.tsx
+Restore / manage subscription,monetization,should,yes,partial,/api/portal opens Stripe Customer Portal; needs portal enabled in Stripe dashboard
+Entitlement check (Netlify Function),monetization,should,n/a,partial,"/api/entitlement + stripe-webhook (signature, idempotent, 22 unit tests); premium bundle gating not built"
+Settings (sound / camera / mirror / skeleton),settings,should,inferred,no,not started
+Legal pages (terms / privacy),legal,must,yes,no,not started
+Cast to TV,display,could,yes,no,web: screen mirroring / Chromecast tab cast; no AirPlay
+Fullscreen + wake lock,display,should,no,no,keeps screen on during play
+PWA install (manifest + service worker),platform,should,no,no,home-screen app
+Sound effects and music,polish,should,inferred,no,use royalty-free/original
+Streaks / daily reminder,retention,could,inferred,no,guess from reviews
+Share score card,social,could,inferred,no,
+Native AirPlay,display,skip,yes,skip,native iOS API; not possible in web
+App Store in-app purchases,monetization,skip,yes,skip,native only; replaced by Stripe
+Original games and art and brand,content,skip,yes,skip,owned by the developer
+User base and social virality,distribution,skip,yes,skip,not clonable
+Streak counter on home,retention,should,yes,partial,server streak logic + /api/sessions done and tested; Home chip not built
+Device selector Phone / TV,display,should,yes,no,web: fullscreen vs cast/mirror help sheet
+Swipeable full-bleed game carousel with dots,navigation,must,yes,no,one static card for now
+Green Play button,navigation,must,yes,partial,large Play button on Home
+3D low-poly game scenes (Three.js),games,must,yes,partial,runner scene only
+Shared game engine + pose-event bus,core,must,inferred,partial,events.ts is the bus; engine/ not extracted yet (runner is self-contained)
+Pose events: run cadence / jump / duck / lean,core,must,yes,partial,done and unit-tested
+Pose events: punch / throw / flap / point,core,should,yes,no,needed for G2 G3 G4 G6
+Boxing game,games,could,yes,no,original design
+Target throwing game,games,could,yes,no,original design
+Rhythm hit-ring game with Perfect rating,games,could,yes,no,original design
+Beach dodge game,games,could,yes,no,original design
+Top-right icon button,navigation,could,yes,no,purpose unknown; confirm in your own app
